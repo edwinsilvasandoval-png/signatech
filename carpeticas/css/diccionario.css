@@ -1,0 +1,180 @@
+:root {
+            --primario: #000000;
+            --acentuado: #3498db;
+            --fondo: #ffffff;
+            --blanco: #ffffff;
+            --texto: #333;
+            --grad-saludos: linear-gradient(45deg, #ff0000, #fab1a0);
+            --grad-academico: linear-gradient(45deg, #0080ff, #a29bfe);
+            --grad-tareas: linear-gradient(45deg, #00ffb7, #738181);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--fondo);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        /* --- Encabezado Principal Responsivo --- */
+        header#principal {
+            background: linear-gradient(135deg, var(--primario) 0%, var(--acentuado) 100%);
+            padding: clamp(40px, 8vw, 80px)20px;
+            text-align: center;
+            color: var(--blanco);
+            border-radius: 0 0 0 0px;
+            box-shadow: 0 10px 300px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        header#principal h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.8rem, 6vw, 3.5rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header#principal p {
+            font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+            opacity: 0.9;
+        }
+
+        /* Navegación de regreso */
+        nav#atras {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav#atras a {
+            color: var(--acentuado);
+            text-decoration: none;
+            font-weight: bold;
+            background: var(--blanco);
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav#atras a:hover { transform: scale(1.05); background: var(--acentuado); color: white; }
+
+        /* --- Contenedor de Categorías --- */
+        main#diccionario-vistas {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        /* Bloque de Categoría */
+        section.bloque-categoria {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        section.bloque-categoria h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            color: var(--primario);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        section.bloque-categoria h2::after {
+            content: '';
+            flex-grow: 1;
+            height: 3px;
+            background: linear-gradient(to right, #ddd, transparent);
+        }
+
+        /* Grilla Responsiva: El truco del almendruco */
+        section.grilla-señas {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* Tarjeta de Seña */
+        article.tarjeta-seña {
+            background: var(--blanco);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+        }
+
+        article.tarjeta-seña:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        /* Visualizador de Foto */
+        figure.espacio-foto {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        figure.espacio-foto span {
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 2px dashed rgba(255,255,255,0.4);
+            padding: 10px 20px;
+            border-radius: 12px;
+            text-transform: uppercase;
+        }
+
+        /* Información de Seña */
+        figcaption.texto-seña {
+            padding: 20px;
+            text-align: center;
+        }
+
+        figcaption.texto-seña strong {
+            display: block;
+            font-size: 1.4rem;
+            color: var(--primario);
+            margin-bottom: 5px;
+        }
+
+        figcaption.texto-seña span {
+            background: #ebf5fb;
+            color: var(--acentuado);
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 15px;
+            text-transform: uppercase;
+        }
+
+        /* --- Ajustes para Celulares --- */
+        @media (max-width: 600px) {
+            section.grilla-señas {
+                grid-template-columns: 1fr; /* Una sola tarjeta por fila en el cel */
+            }
+            header#principal { border-radius: 0 0 30px 30px; }
+            nav#atras { text-align: center; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #bdc3c7;
+            font-size: 0.8rem;
+        }

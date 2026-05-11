@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGNA-TECH | Dashboard Operador</title>
+    <link rel="stylesheet" href="/carpeticas/css/inicio.css">
+</head>
+<body>
+
+    <header>
+        <h1>SIGNA-TECH</h1>
+        <section>
+            <time datetime="2026-05-10">10 de Mayo, 2026</time>
+            <span>Operador: <strong>Edwin Silva</strong></span>
+            <img src="*" alt="Avatar" style="border-radius: 50%;">
+        </section>
+    </header>
+
+    <aside id="sidebar">
+
+        <nav id="menu-principal">
+            <ul>
+                <li><a href="inicio.html">🏠 inicio</a></li>
+                <li><a href="diccionario.html">📖 Diccionario LSC</a></li>
+                <li><a href="configuraccion.html">⚙️ Configuración</a></li>
+            </ul>
+        </nav>
+
+
+        <footer id="menu-footer">
+            <nav>
+                <ul>
+                    <li>
+                        <a href="login.html" id="btn-logout" onclick="return confirm('¿Se va a ir ya, parce?')">
+                            🚪 Cerrar Sesión
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </footer>
+    </aside>
+
+    <main id="dashboard-content">
+        
+        <section id="view-title">
+            <h2>Panel de Traducción en Vivo</h2>
+            <p>Estado del sistema: <mark style="background: none; color: var(--exito); font-weight: bold;">Óptimo</mark></p>
+        </section>
+
+        <section id="traductor-principal">
+            <figure id="camera-stream">
+                <canvas id="ia-overlay" style="color: white; font-weight: bold;">[ ESPACIO PARA CÁMARA ]</canvas>
+                <figcaption>Sistema Escaneando</figcaption>
+            </figure>
+
+            <article id="interpretacion-output">
+                <fieldset>
+                    <legend>Traducción LSC a Texto</legend>
+                    <p><em>"Hola, mi nombre es Edwin"</em></p>
+                </fieldset>
+                
+                <nav>
+                    <button type="button" style="padding: 10px; border-radius: 5px; cursor: pointer;">🔊 Reproducir Voz</button>
+                    <button type="button" style="padding: 10px; border-radius: 5px; cursor: pointer;">🎤 Escuchar Voz</button>
+                </nav>
+            </article>
+        </section>
+
+        <aside id="status-panel">
+            
+            <section class="card" id="env-alerts">
+                <h3>⚠️ Advertencia de Entorno</h3>
+                <p>Iluminación actual: <strong>Baja</strong></p>
+                <small>Encienda una luz para mejorar la precisión de la seña.</small>
+            </section>
+
+            <section class="card">
+                <h3>Precisión de la IA</h3>
+                <p>94% de confianza</p>
+                <progress value="94" max="100"></progress>
+            </section>
+
+            <details id="quick-help">
+                <summary>Ayuda para el Operador</summary>
+                <p style="margin-top: 10px; font-size: 0.85rem;">
+                    Asegúrese de que el usuario esté a 1.5 metros de la cámara y las manos sean visibles.
+                </p>
+            </details>
+
+        </aside>
+
+    </main>
+
+</body>
+</html>

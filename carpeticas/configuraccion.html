@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración | SIGNA-TECH</title>
+    <link rel="stylesheet" href="/carpeticas/css/configuraccion.css">
+</head>
+<body>
+
+    <header>
+        <h1>SIGNA-TECH</h1>
+        <nav style="display: flex; gap: 15px;">
+            <a href="inicio.html">🏠 Volver al Dashboard</a>
+            <a href="diccionario.html">📖 Diccionario</a>
+            <a href="configuraccion.html" style="font-weight: bold;">⚙️ Configuración</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="titulo-pagina">
+            <h2 style="border:none; font-size: clamp(1.4rem, 5vw, 1.8rem); color: var(--primario);">Configuración de Usuario</h2>
+            <p>Personalice la experiencia de traducción según su preferencia, parce.</p>
+        </section>
+
+        <form action="#" method="post">
+            
+            <section class="ajuste-card">
+                <h2>🎙️ Salida de Voz</h2>
+                
+                <article class="control-grupo">
+                    <label for="tipo-voz">Tipo de Voz del Narrador:</label>
+                    <select id="tipo-voz" name="tipo-voz">
+                        <option value="voz-m-1">Voz Masculina (Cálida)</option>
+                        <option value="voz-f-1">Voz Femenina (Clara)</option>
+                        <option value="voz-n-1">Voz Neutral</option>
+                    </select>
+                </article>
+
+                <article class="control-grupo">
+                    <label for="velocidad">Velocidad de la narración:</label>
+                    <input type="range" id="velocidad" name="velocidad" min="0.5" max="2" step="0.1" value="1" 
+                           oninput="this.nextElementSibling.value = this.value + 'x'">
+                    <output>1x</output>
+                </article>
+            </section>
+
+            <section class="ajuste-card">
+                <h2>📖 Preferencias de Lectura</h2>
+                
+                <article class="control-grupo">
+                    <label for="velocidad-texto">Velocidad de aparición del texto:</label>
+                    <p style="font-size: 0.85rem; color: #7f8c8d; margin-bottom: 10px;">
+                        Ajuste qué tan rápido se muestran las palabras traducidas.
+                    </p>
+                    
+                    <input type="range" id="velocidad-texto" name="velocidad-texto" 
+                           min="1" max="3" step="1" value="2" 
+                           oninput="actualizarEtiquetaTexto(this.value)">
+                    
+                    <output id="val-texto" style="display: block; margin-top: 10px; font-weight: bold; color: var(--acentuado);">
+                        Velocidad: Media (Normal)
+                    </output>
+                </article>
+
+                <article class="control-grupo">
+                    <label for="tamano-texto">Tamaño de la fuente de traducción:</label>
+                    <select id="tamano-texto" name="tamano-texto">
+                        <option value="chiquito">Chiquito</option>
+                        <option value="pequeno">Pequeño</option>
+                        <option value="mediano" selected>Mediano (Normal)</option>
+                        <option value="grande">Grande</option>
+                    </select>
+                </article>
+            </section>
+
+            <section class="ajuste-card">
+                <h2>🤖 Optimización del Traductor</h2>
+                
+                <article class="control-grupo">
+                    <label for="modo-ia">Modo de Procesamiento:</label>
+                    <p style="font-size: 0.85rem; color: #7f8c8d; margin-bottom: 10px;">
+                        Seleccione el equilibrio ideal entre velocidad y precisión.
+                    </p>
+                    
+                    <select id="modo-ia" name="modo-ia">
+                        <option value="rendimiento">⚡ Modo Rendimiento (Rápido)</option>
+                        <option value="equilibrado" selected>⚖️ Modo Equilibrado</option>
+                        <option value="precision">🎯 Modo Alta Precisión (Lento)</option>
+                    </select>
+                </article>
+
+                <article class="control-grupo">
+                    <label>
+                        <input type="checkbox" id="estabilidad" checked> 
+                        Asistente de Estabilidad (Suavizado de movimientos)
+                    </label>
+                </article>
+            </section>
+
+            <section class="ajuste-card">
+                <h2>👁️ Interfaz y Visualización</h2>
+                
+                <article class="control-grupo">
+                    <label for="tema">Tema de la aplicación:</label>
+                    <select id="tema" name="tema">
+                        <option value="claro">Modo Claro</option>
+                        <option value="oscuro">Modo Oscuro</option>
+                        <option value="alto-contraste">Alto Contraste</option>
+                    </select>
+                </article>
+            </section>
+
+            <button type="submit">Guardar Cambios</button>
+        </form>
+    </main>
+
+    <script>
+        function actualizarEtiquetaTexto(valor) {
+            const etiqueta = document.getElementById('val-texto');
+            if (valor == "1") {
+                etiqueta.textContent = "Velocidad: Lenta (Fácil lectura)";
+                etiqueta.style.color = "#e67e22"; 
+            } else if (valor == "2") {
+                etiqueta.textContent = "Velocidad: Media (Normal)";
+                etiqueta.style.color = "#3498db"; 
+            } else if (valor == "3") {
+                etiqueta.textContent = "Velocidad: Rápida (Fluida)";
+                etiqueta.style.color = "#2ecc71"; 
+            }
+        }
+    </script>
+
+</body>
+</html>
